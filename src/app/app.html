@@ -1,0 +1,16 @@
+<h1>Hello, {{ title() }}</h1>
+
+<!--[products] Вот актуальные данные, отрисуй их -->
+<!-- Сообщи мне если что-то произошло -->
+<app-list-tovar 
+  [products]="products"
+  (amountAdded)="addAmount($event)"
+  (amountDeleted)="deleteAmount($event)"
+  (productDeleted)="deleteProduct($event)">
+</app-list-tovar>
+<app-my-form (productAdded)="addProduct($event)"></app-my-form>
+<!-- <button (click)="resetProducts()">Сбросить к начальным данным</button> -->
+
+
+
+

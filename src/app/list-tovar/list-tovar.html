@@ -1,0 +1,26 @@
+<table border="1" height="20%" width="40%">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Amount</th>
+      <th>Price (тыщ руб)</th>
+      <th>Sum (тыщ руб)</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- (amountAdded) - слушаем событие "amountAdded" из компонента Tovar
+    "onAmountAdded($event)" - когда событие произошло, вызываем метод onAmountAdded
+    $event - данные, которые пришли с событием (в данном случае - объект товара)
+    Перевод: "Когда в Tovar нажмут +, вызови мой метод onAmountAdded и передай мне товар" -->
+    @for (product of products; track product.name; let i = $index) {
+      <tr app-tovar
+          [product]="product"
+          [index]="i"
+          (amountAdded)="onAmountAdded($event)" 
+          (amountDeleted)="onAmountDeleted($event)"
+          (productDeleted)="onProductDeleted($event)">
+      </tr>
+    }
+  </tbody>
+</table>
